@@ -1,0 +1,118 @@
+{
+  "sha256": "489522cd128146f9b692193dd62cc01280c8352e9d93d0c5f8c03d5eb790436d",
+  "raw_shape": [
+    100,
+    19
+  ],
+  "columns": [
+    "Unnamed: 0",
+    "FlightNumber",
+    "Date",
+    "BoosterVersion",
+    "PayloadMass",
+    "Orbit",
+    "LaunchSite",
+    "Outcome",
+    "Flights",
+    "GridFins",
+    "Reused",
+    "Legs",
+    "LandingPad",
+    "Block",
+    "ReusedCount",
+    "Serial",
+    "Longitude",
+    "Latitude",
+    "Class"
+  ],
+  "duplicate_rows_excluding_export_index": 10,
+  "unique_launches": 90,
+  "missing_raw": {
+    "Unnamed: 0": 0,
+    "FlightNumber": 0,
+    "Date": 0,
+    "BoosterVersion": 0,
+    "PayloadMass": 0,
+    "Orbit": 0,
+    "LaunchSite": 0,
+    "Outcome": 0,
+    "Flights": 0,
+    "GridFins": 0,
+    "Reused": 0,
+    "Legs": 0,
+    "LandingPad": 36,
+    "Block": 0,
+    "ReusedCount": 0,
+    "Serial": 0,
+    "Longitude": 0,
+    "Latitude": 0,
+    "Class": 0
+  },
+  "missing_deduplicated": {
+    "FlightNumber": 0,
+    "Date": 0,
+    "BoosterVersion": 0,
+    "PayloadMass": 0,
+    "Orbit": 0,
+    "LaunchSite": 0,
+    "Outcome": 0,
+    "Flights": 0,
+    "GridFins": 0,
+    "Reused": 0,
+    "Legs": 0,
+    "LandingPad": 26,
+    "Block": 0,
+    "ReusedCount": 0,
+    "Serial": 0,
+    "Longitude": 0,
+    "Latitude": 0,
+    "Class": 0
+  },
+  "date_range": [
+    "2010-06-04",
+    "2020-11-05"
+  ],
+  "class_counts_raw": {
+    "0": 38,
+    "1": 62
+  },
+  "class_counts": {
+    "0": 30,
+    "1": 60
+  },
+  "outcome_by_class": {
+    "False ASDS": {
+      "0": 6,
+      "1": 0
+    },
+    "False Ocean": {
+      "0": 2,
+      "1": 0
+    },
+    "False RTLS": {
+      "0": 1,
+      "1": 0
+    },
+    "None ASDS": {
+      "0": 2,
+      "1": 0
+    },
+    "None None": {
+      "0": 19,
+      "1": 0
+    },
+    "True ASDS": {
+      "0": 0,
+      "1": 41
+    },
+    "True Ocean": {
+      "0": 0,
+      "1": 5
+    },
+    "True RTLS": {
+      "0": 0,
+      "1": 14
+    }
+  },
+  "outcome_true_matches_class": true
+}

@@ -1,0 +1,7 @@
+/data/*
+!/data/README.md
+*.csv
+.venv/
+.deps/
+__pycache__/
+.ipynb_checkpoints/

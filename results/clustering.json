@@ -1,0 +1,113 @@
+{
+  "features": [
+    "Flights",
+    "Block",
+    "GridFins",
+    "Legs",
+    "Reused",
+    "Orbit",
+    "LaunchSite"
+  ],
+  "k_selection": "Maximum silhouette in transformed feature space",
+  "candidates": {
+    "2": {
+      "silhouette": 0.2891320918680548,
+      "inertia": 273.62977816151806
+    },
+    "3": {
+      "silhouette": 0.26060734219946285,
+      "inertia": 215.90466611294386
+    },
+    "4": {
+      "silhouette": 0.26486851889495433,
+      "inertia": 182.7284577919793
+    },
+    "5": {
+      "silhouette": 0.2741681316472753,
+      "inertia": 157.70797340758756
+    },
+    "6": {
+      "silhouette": 0.2935370902411466,
+      "inertia": 143.3368362102892
+    },
+    "7": {
+      "silhouette": 0.2976627741737274,
+      "inertia": 132.16431168160548
+    },
+    "8": {
+      "silhouette": 0.3079335400540212,
+      "inertia": 119.48776018775337
+    }
+  },
+  "selected_k": 8,
+  "pca_explained_variance_ratio": [
+    0.449195246593381,
+    0.15870460932854052
+  ],
+  "profiles": {
+    "1": {
+      "launches": 13,
+      "mean_flights": 1.0,
+      "mean_block": 1.461538,
+      "legs_rate": 0.0,
+      "dominant_orbit": "GTO",
+      "dominant_launch_site": "CCAFS SLC 40"
+    },
+    "2": {
+      "launches": 14,
+      "mean_flights": 4.071429,
+      "mean_block": 5.0,
+      "legs_rate": 1.0,
+      "dominant_orbit": "VLEO",
+      "dominant_launch_site": "CCAFS SLC 40"
+    },
+    "3": {
+      "launches": 11,
+      "mean_flights": 1.0,
+      "mean_block": 4.727273,
+      "legs_rate": 0.909091,
+      "dominant_orbit": "GTO",
+      "dominant_launch_site": "CCAFS SLC 40"
+    },
+    "4": {
+      "launches": 15,
+      "mean_flights": 1.0,
+      "mean_block": 1.466667,
+      "legs_rate": 1.0,
+      "dominant_orbit": "ISS",
+      "dominant_launch_site": "CCAFS SLC 40"
+    },
+    "5": {
+      "launches": 13,
+      "mean_flights": 2.076923,
+      "mean_block": 4.076923,
+      "legs_rate": 1.0,
+      "dominant_orbit": "GTO",
+      "dominant_launch_site": "CCAFS SLC 40"
+    },
+    "6": {
+      "launches": 9,
+      "mean_flights": 1.0,
+      "mean_block": 4.0,
+      "legs_rate": 1.0,
+      "dominant_orbit": "ISS",
+      "dominant_launch_site": "KSC LC 39A"
+    },
+    "7": {
+      "launches": 4,
+      "mean_flights": 2.75,
+      "mean_block": 4.5,
+      "legs_rate": 0.0,
+      "dominant_orbit": "GTO",
+      "dominant_launch_site": "CCAFS SLC 40"
+    },
+    "8": {
+      "launches": 11,
+      "mean_flights": 1.636364,
+      "mean_block": 4.090909,
+      "legs_rate": 0.909091,
+      "dominant_orbit": "PO",
+      "dominant_launch_site": "VAFB SLC 4E"
+    }
+  }
+}
