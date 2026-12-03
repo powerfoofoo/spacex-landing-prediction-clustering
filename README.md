@@ -1,40 +1,45 @@
-# Falcon 9 landing outcomes and launch clustering
+# Can we predict whether a Falcon 9 booster will land?
 
-A Data Mining coursework project revisited as a reproducible study of Falcon 9 first-stage landing outcomes. It compares logistic regression and XGBoost against a majority-class baseline, and uses K-Means and PCA to explore launch configurations.
+I started this project in my Data Mining class. I wanted to see whether information known before launch, such as the launch site, orbit, and whether the booster had flown before, could help predict a successful first-stage landing. I also explored how launches grouped together based on their configurations.
 
-## Dataset audit
+## What I found
 
-The supplied class export has 100 rows and 19 columns. Removing the export index and 10 duplicate records leaves **90 launches** from June 2010 to November 2020. There are 60 successful outcomes (Class 1) and 30 other outcomes (Class 0). Class 0 includes 21 records labeled `None …` in the original outcome field, so the task covers all launches in the file, including those without a recorded landing attempt or result.
+**XGBoost got 16 of the 18 most recent launches right, one more than simply predicting a successful landing every time.** It correctly identified only one of the three launches in the group without a recorded successful landing. With so few examples in that group, the result is best read as a small improvement on this particular test.
 
-![Yearly launch counts by landing outcome](results/launch_history.png)
+| Approach | Correct predictions | Accuracy |
+| --- | ---: | ---: |
+| Predict a successful landing every time | 15 of 18 | 83.33% |
+| Logistic regression | 15 of 18 | 83.33% |
+| XGBoost | 16 of 18 | 88.89% |
 
-## Chronological holdout
+## How I tested it
 
-The first 72 launches trained the models. The final 18, from 19 January to 5 November 2020, formed the holdout. Imputation, scaling, and one-hot encoding were fit on training data. Both models use the same seven prespecified configuration fields. Six booster serials occur on both sides of the split, which represents forecasting later launches in a fleet that can reuse boosters.
+I removed 10 duplicate rows from the class dataset, leaving 90 launches between 2010 and 2020. I trained the models on the first 72 launches and tested them on the final 18. That mirrors the question I cared about: how well does a model trained on past launches do on later ones?
 
-| Model | Accuracy | Balanced accuracy | Macro F1 | ROC AUC |
-| --- | ---: | ---: | ---: | ---: |
-| Majority class | 83.33% | 50.00% | 0.455 | 0.500 |
-| Logistic regression | 83.33% | 50.00% | 0.455 | 0.511 |
-| XGBoost | 88.89% | 66.67% | 0.719 | 0.544 |
+I left out the recorded landing outcome and fields that might contain information gathered after launch. The dataset groups failed landings and launches without a recorded landing result together, so that is the group the models were asked to identify.
 
-XGBoost correctly classified 16 of 18 launches, including one of the three Class 0 cases. Logistic regression predicted Class 1 for every holdout launch at the default threshold. The holdout contains just three Class 0 launches, so a single prediction changes balanced accuracy by 16.7 percentage points on that class. These results describe this historical holdout and carry substantial sampling uncertainty.
+![Falcon 9 launch counts by year and landing outcome](results/launch_history.png)
 
-## Launch clustering
+## How the launches grouped together
 
-K-Means uses the seven configuration inputs without outcome labels or supervised feature selection. Across k = 2–8, the highest silhouette was **0.308 at k = 8**. The clusters contain 4–15 launches apiece. Since the maximum occurred at the upper end of the tested range and separation was modest, the groups are exploratory. The first two PCA components explain **60.79%** of transformed-feature variance and are used for visualization.
+I used K-Means to group launches by features such as booster flight count, orbit, and launch site. The recorded landing outcomes were kept out of this step. Of the options I tried, eight groups scored highest for separation, with a silhouette score of **0.308**. That indicates modest separation, and eight was also the largest number of groups I tested. The chart uses PCA to show the groups in two dimensions.
 
-![Silhouette scores and PCA projection of K-Means clusters](results/clustering.png)
+![Cluster separation scores and a two-dimensional view of the group centers](results/clustering.png)
 
-## Run locally
+## Explore the project
 
-Use Python 3.10 or 3.11. Create and activate a virtual environment, then run:
+- [Notebooks](notebooks/) walk through the data, prediction, and clustering.
+- [Detailed results](results/supervised.json) include the confusion matrices and additional model scores.
+- [Audit and methods](docs/audit.md) explain the data checks and the choices behind the rebuilt workflow.
+- [Original class results](docs/historical-results.md) document the scores and outputs saved in the coursework notebooks.
+
+## Run it locally
+
+Use Python 3.10 or 3.11. Install the dependencies and run the workflow with an authorized copy of the dataset. The repository excludes the CSV because redistribution permission for the class file could not be verified. [Dataset notes](data/README.md)
 
 ```bash
 python -m pip install -r requirements.txt
 python workflow.py --data "/path/to/SpaceX.csv"
 ```
 
-The [data notes](data/README.md) describe the required input and its provenance. The CSV is excluded pending redistribution clearance. The run regenerates aggregate JSON and figures in `results/`. Use `--output` to select a different destination. The [notebooks](notebooks/) provide interactive walkthroughs of the same workflow. For notebook use, install JupyterLab and select the environment where you installed the project dependencies.
-
-See the [audit and methodology](docs/audit.md), [historical results](docs/historical-results.md), and machine-readable [dataset audit](results/audit.json), [holdout metrics](results/supervised.json), and [clustering results](results/clustering.json).
+The workflow writes the audit, model scores, cluster summaries, and charts to `results/`.
